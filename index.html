@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menorah · Eight nights of gelt</title>
+<meta name="description" content="Hold $MENORAH. Every night of Hanukkah a candle lights and the gelt pot is paid out to holders.">
+<meta name="theme-color" content="#efe6d3">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Menorah home">
+    <img src="assets/mark.svg" alt="" width="30" height="30">
+    <span>Menorah</span>
+  </a>
+  <nav class="links">
+    <a href="#how">How it works</a>
+    <a href="#nights">The eight nights</a>
+  </nav>
+  <div class="nav-r">
+    <button class="ca" id="ca" hidden><span>CA</span><code id="caTxt"></code></button>
+    <a class="btn btn-ghost wbtn" href="#" data-wallet-btn>Connect wallet</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-txt">
+      <p class="eyebrow"><span lang="he" dir="rtl">חנוכה שמח</span><i></i>Hanukkah 5787</p>
+      <h1>Eight nights<br>of gelt.</h1>
+      <p class="sub">Hold <b>$MENORAH</b>. Every night of Hanukkah a candle lights at 5pm New York time, and the gelt pot is paid out to holders.</p>
+      <div class="cta">
+        <button class="btn btn-blue" id="check">Check my gelt</button>
+        <a class="btn btn-ghost" id="buy" href="#" target="_blank" rel="noopener">Buy $MENORAH</a>
+      </div>
+      <div class="mine" id="mine" hidden></div>
+    </div>
+
+    <div class="window">
+      <div class="arch">
+        <canvas id="sky"></canvas>
+        <svg id="menorah" viewBox="0 0 600 440" role="img" aria-label="Menorah"></svg>
+        <div class="sill"></div>
+      </div>
+      <div class="stats">
+        <div><span class="lab">Tonight</span><b id="nightLab">Night 1 <em>of 8</em></b></div>
+        <div><span class="lab" id="cdLab">Next candle in</span><b class="num" id="cd">--:--:--</b></div>
+        <div><span class="lab">Tonight's gelt</span><b class="num"><span id="pot">0.00</span> <em>SOL</em></b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span class="he" lang="he">א</span><h3>Hold the coin</h3><p>Buy $MENORAH and keep it in your wallet. That's all you need to do.</p></li>
+      <li><span class="he" lang="he">ב</span><h3>A candle lights</h3><p>Every night at 5pm New York time, one more candle lights. Eight nights, eight candles.</p></li>
+      <li><span class="he" lang="he">ג</span><h3>Gelt lands in your wallet</h3><p>Tonight's pot is split between holders by how much they hold, and sent straight to their wallets. Nothing to claim.</p></li>
+    </ol>
+    <div class="fine">
+      <p><b>Where the gelt comes from.</b> The pot is seeded before launch, so there's gelt every night no matter what the chart does. Creator fees from trading are added on top.</p>
+      <p><b>How it's split.</b> Each night pays out the pot divided by the nights left. Holders are counted at a random time each day, so buying a minute before the candle doesn't work. The pool and team wallets don't count.</p>
+      <p><b>Everything is public.</b> The pot wallet, the holder snapshot and every payout are on-chain and linked below.</p>
+    </div>
+  </section>
+
+  <section class="nights" id="nights">
+    <div class="nights-h">
+      <h2>The eight nights</h2>
+      <a class="potlink" id="potLink" target="_blank" rel="noopener">Gelt pot wallet ↗</a>
+    </div>
+    <div class="ngrid" id="ngrid"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="chag"><span lang="he" dir="rtl">חג אורים שמח</span> · A happy festival of lights</p>
+  <p class="small">Built on pump.fun. Gelt is paid in SOL from a public wallet. Not financial advice.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="wallet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

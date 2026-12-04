@@ -176,8 +176,9 @@
   /* ---------------- coin links ---------------- */
   if (C.MINT) {
     $('buy').href = 'https://pump.fun/coin/' + C.MINT;
-    $('ca').hidden = false; $('caTxt').textContent = C.MINT.slice(0, 4) + '…' + C.MINT.slice(-4);
-    $('ca').addEventListener('click', () => { navigator.clipboard?.writeText(C.MINT); $('ca').classList.add('ok'); $('caTxt').textContent = 'Copied'; setTimeout(() => { $('ca').classList.remove('ok'); $('caTxt').textContent = C.MINT.slice(0, 4) + '…' + C.MINT.slice(-4); }, 1400); });
+    $('ca').classList.remove('soon');
+    $('ca').href = 'https://dexscreener.com/solana/' + C.MINT;     // CA button opens the chart
+    $('caTxt').textContent = C.MINT.slice(0, 4) + '…' + C.MINT.slice(-4);
   } else {
     $('buy').textContent = 'Launching soon'; $('buy').removeAttribute('href'); $('buy').style.opacity = .55; $('buy').style.pointerEvents = 'none';
   }

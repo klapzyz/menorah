@@ -26,7 +26,11 @@ a{color:inherit}
 .ca{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}
 .ca span{font-weight:600;color:var(--blue)}
 .ca code{font:500 13px ui-monospace,Menlo,monospace;color:var(--ink2)}
-.ca.ok code{color:var(--blue)}
+.ca{text-decoration:none;transition:border-color .15s,background .15s}
+.ca:hover{border-color:var(--blue);background:rgba(28,63,158,.06)}
+.ca.soon{pointer-events:none;opacity:.6}
+.xlink{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--ink);transition:background .15s,border-color .15s}
+.xlink:hover{background:rgba(20,36,79,.06);border-color:var(--ink)}
 
 /* buttons */
 .btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;font:600 15px var(--sans);transition:background .15s,transform .12s,border-color .15s}
@@ -145,6 +149,7 @@ h2{margin:0 0 28px;font:700 clamp(32px,4vw,46px)/1.05 var(--serif);letter-spacin
 @media (max-width:520px){
   .nav{gap:12px}
   .ca{display:none!important}
+  .xlink{width:36px;height:36px}
   .sub{font-size:16.5px}
   .stats b{font-size:20px}
   .stats>div{padding:12px 12px}
